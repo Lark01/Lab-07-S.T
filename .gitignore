@@ -219,5 +219,5 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-./db_simple/
-./db_advanced/
+db_simple/
+db_advanced/
