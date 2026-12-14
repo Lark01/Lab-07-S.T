@@ -24,7 +24,7 @@ def query_simple(question):
     
     # 3. Generate: Ask Ollama (using Qwen 3.5)
     response = requests.post("http://localhost:11434/api/generate", 
-                            json={"model": "qwen3.5:4b", "prompt": prompt, "stream": False})
+                            json={"model": "qwen3:4b-instruct-2507-q4_K_M", "prompt": prompt, "stream": False})
     return response.json().get("response", "Error"), context
 
 # Create two separate boxes with labels

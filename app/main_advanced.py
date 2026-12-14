@@ -12,7 +12,7 @@ client = chromadb.PersistentClient(path=str(DB_PATH))
 ef = embedding_functions.OllamaEmbeddingFunction(
     model_name="nomic-embed-text", url="http://localhost:11434/api/embeddings"
 )
-collection = client.get_collection(name="frankenstein", embedding_function=ef)  # type: ignore
+collection = client.get_collection(name="IHNM", embedding_function=ef)  # type: ignore
 
 
 def query_advanced(question):
@@ -25,7 +25,7 @@ def query_advanced(question):
     # Generate using Gemma 3
     response = requests.post(
         "http://localhost:11434/api/generate",
-        json={"model": "qwen3.5:4b", "prompt": prompt, "stream": False},
+        json={"model": "qwen3:4b-instruct-2507-q4_K_M", "prompt": prompt, "stream": False},
     )
     return response.json().get("response", "Error"), context
 
@@ -34,8 +34,8 @@ gui = gr.Interface(
     fn=query_advanced,
     inputs="text",
     outputs=[gr.Textbox(label="Answer"), gr.Textbox(label="Context Used", lines=25)],
-    title="Frankenstein RAG",
-    description="Ask a question. Uses Ollama for Embeddings (Nomic) and Generation (Gemma)."
+    title="I Have No Mouth and I Must Scream RAG",
+    description="Ask a question. Uses Ollama for Embeddings (Nomic) and Generation (Qwen)."
 )
 gui.launch(server_port=8001)
 

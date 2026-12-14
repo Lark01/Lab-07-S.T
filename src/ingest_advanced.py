@@ -1,6 +1,6 @@
 import chromadb  # type: ignore
 from chromadb.utils import embedding_functions # type: ignore
-import requests
+from pypdf import PdfReader
 import uuid
 
 # 1. Setup ChromaDB
@@ -13,13 +13,13 @@ ef = embedding_functions.OllamaEmbeddingFunction(
     model_name="nomic-embed-text",
     url="http://localhost:11434/api/embeddings"
 )
-collection = client.get_or_create_collection(name="frankenstein", embedding_function=ef) # type: ignore
+collection = client.get_or_create_collection(name="IHNM", embedding_function=ef) # type: ignore
 
-# 3. Download the Book
-url = "https://www.gutenberg.org/cache/epub/84/pg84.txt"
-print(f"Downloading Frankenstein from {url}...")
-response = requests.get(url)
-text = response.text
+# 3. Load the Book from PDF
+pdf_path = Path(__file__).resolve().parent.parent / "docs" / "I_Have_No_Mouth_and_I_Must_Scream_-_Harlan_Ellison.pdf"
+print(f"Loading PDF from {pdf_path}...")
+reader = PdfReader(pdf_path)
+text = "\n".join(page.extract_text() or "" for page in reader.pages)
 
 # 4. Robust Chunking Function
 def chunk_text(text, chunk_size=1000, overlap=100):
